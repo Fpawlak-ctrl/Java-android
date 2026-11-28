@@ -1,94 +1,69 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/rootLayout"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:padding="24dp"
-    android:background="@drawable/tlo1">
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/bgImage"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/tlo1" />
 
     <LinearLayout
-        android:id="@+id/cardLayout"
+        android:id="@+id/rootLayout"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:orientation="vertical"
         android:gravity="center"
-        android:padding="24dp"
-        android:background="@color/card_bg">
+        android:padding="24dp">
 
-        <TextView
-            android:id="@+id/tvText"
+        <LinearLayout
+            android:id="@+id/panel"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Personalizuj swój tekst!"
+            android:orientation="vertical"
             android:gravity="center"
-            android:textSize="26sp"
-            android:textStyle="bold"
-            android:textColor="@color/text_color" />
+            android:padding="24dp"
+            android:background="@color/card_bg">
 
-        <Button
-            android:id="@+id/btnChangeText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="Zmień tekst" />
+            <TextView
+                android:id="@+id/tvText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_color" />
 
-        <Button
-            android:id="@+id/btnChangeColor"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Zmień kolor tekstu" />
+            <Button
+                android:id="@+id/btnChangeText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Zmień tekst" />
 
-        <Button
-            android:id="@+id/btnChangeBg"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Zmień tło" />
+            <Button
+                android:id="@+id/btnChangeColor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Zmień kolor tekstu" />
 
-        <androidx.appcompat.widget.SwitchCompat
-            android:id="@+id/switchNight"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Tryb Ciemny"
-            android:textColor="@color/text_color" />
+            <Button
+                android:id="@+id/btnChangeBg"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Zmień tło" />
 
-        <TextView
-            android:id="@+id/tvAlphaLabel"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Przezroczystość tekstu: 100%"
-            android:textColor="@color/text_color" />
-
-        <SeekBar
-            android:id="@+id/seekAlpha"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:max="100"
-            android:progress="100" />
-
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switchNight"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Tryb nocny"
+                android:textColor="@color/text_color" />
+        </LinearLayout>
     </LinearLayout>
-
-</LinearLayout>
-
-
-colors.xml - light
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <color name="card_bg">#FFFFFFFF</color>
-    <color name="text_color">#FF222222</color>
-</resources>
-
-
-colors.xml - dark
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <color name="card_bg">#FF303030</color>
-    <color name="text_color">#FFFFFFFF</color>
-</resources>
+</FrameLayout>
